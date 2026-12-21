@@ -4,10 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Обращения — Государственное учреждение образования «Урицкая средняя школа»</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../assets/css/style.css" />
+  <link rel="stylesheet" href="../assets/css/redesign.css?v=20261109-2" />
+  <link rel="stylesheet" href="../assets/css/school-2026.css?v=20261109-7" />
 </head>
 <body data-base="../">
   <a class="skip-link" href="#main" data-i18n="skip.link">Перейти к содержимому</a>
@@ -62,8 +61,8 @@
       <div class="container">
         <div class="card">
           <h2>Электронное обращение</h2>
-          <p class="card__text">Заполните форму, и мы рассмотрим обращение в установленные сроки.</p>
-          <form data-validate>
+          <form id="contactForm" action="mailto:uritskoe_school@grumk.by" method="post" enctype="text/plain" aria-describedby="appealFormHint">
+            <input type="hidden" name="subject" value="Электронное обращение с сайта школы" />
             <div class="form-row">
               <div class="input-group">
                 <label class="label" for="appealName">ФИО</label>
@@ -89,9 +88,8 @@
                 Я согласен(на) с обработкой персональных данных согласно <a data-href="privacy.html">политике</a>.
               </span>
             </label>
-            <p class="card__meta">Отправка будет подключена позже. Получатель: uritskoe_school@grumk.by (TODO).</p>
-            <button class="btn btn--primary" type="submit">Отправить обращение</button>
-            <div class="form-error" data-form-status aria-live="polite"></div>
+            <p class="card__text" id="appealFormHint">Откроется черновик письма на <a href="mailto:uritskoe_school@grumk.by">uritskoe_school@grumk.by</a>. Проверьте его и нажмите «Отправить» в почтовом приложении.</p>
+            <button class="btn btn--primary" type="submit">Открыть письмо</button>
           </form>
         </div>
       </div>
@@ -99,7 +97,9 @@
   </main>
   <div data-include="../partials/footer.html"></div>
   <script src="../assets/js/includes.js"></script>
-  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/main.js?v=20261110-1"></script>
+  <script src="../assets/js/school-2026.js?v=20261109-7"></script>
+  <script src="../assets/js/contact-form.js?v=2"></script>
   <button class="back-nav" type="button" data-back-button aria-label="Назад" data-i18n-attr="aria-label:back.label">
     <svg viewBox="0 0 24 24" aria-hidden="true">
       <path d="M19 12H7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />

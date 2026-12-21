@@ -1,0 +1,59 @@
+/* Readable channel-style posts; no article navigation or hover-only content. */
+#newsList,#newsPreview,.home-playground #newsPreview{display:grid;grid-template-columns:minmax(0,1fr);gap:26px;max-width:820px;margin-inline:auto}
+.news-message{background:#fffefa;border:1px solid #d5ded1;border-radius:15px 15px 15px 3px;overflow:hidden;min-width:0;scroll-margin-top:30px;box-shadow:0 3px 12px #263e3706;transition:border-color .2s,box-shadow .2s}
+.news-message:hover,.news-message:focus-within{border-color:#9cad98;box-shadow:0 7px 25px #263e3710}
+.news-message__header{display:flex;gap:12px;align-items:center;padding:17px 22px}
+.news-message__mark{display:grid;place-items:center;width:38px;height:38px;flex:0 0 38px;border-radius:50%;background:#dfe8d6;color:#365442;font:600 1rem var(--font-base)}
+.news-message__header>div{display:flex;flex-direction:column;gap:4px}
+.news-message__channel{font:600 .85rem/1.3 var(--font-base);color:#345543}
+.news-message__header time{font:.68rem/1.5 var(--font-base);color:#657365}
+.news-message .telegram-media{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;margin:0;background:#e8ece3}
+.news-message .telegram-media>figure{margin:0;min-width:0;display:flex;align-items:center}
+.news-message .telegram-media>figure:only-child{grid-column:1 / -1}
+.news-message .telegram-media img{width:100%;height:auto;max-height:520px;object-fit:contain;border-radius:0;display:block;cursor:default}
+.news-message .telegram-media video,.news-message .telegram-media audio{grid-column:1 / -1;max-width:100%;width:100%;max-height:520px}
+.news-message__body{padding:22px 24px;font:.98rem/1.85 var(--font-base);color:#30443a;overflow-wrap:anywhere}
+.news-message__body h3{font:600 1.08rem/1.5 var(--font-base);letter-spacing:-.02em;margin:0 0 13px;color:#263e37}
+.news-message__body .telegram-text{margin:0}
+.news-message__body p{margin:0 0 14px}
+.news-message__body a{color:#346047;text-decoration:underline;text-underline-offset:3px}
+.news-message__body blockquote{border-left:3px solid #a58066;padding:10px 17px;margin:15px 0;background:#f1f1e8}
+.news-message__body pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.news-message__footer{padding:13px 24px;border-top:1px solid #e3e7dc;font:.73rem/1.6 var(--font-base);background:#f1f4eb}
+.news-message__footer a{color:#3d6255;text-decoration:none}
+.news-message__footer a:hover{text-decoration:underline;text-underline-offset:4px}
+.news-message__files{display:flex;flex-direction:column;gap:9px;margin-top:18px}
+.news-message:target{border-color:#728d69;box-shadow:0 0 0 3px #d9e4d0}
+@media(max-width:580px){#newsList,#newsPreview,.home-playground #newsPreview{gap:20px}.news-message{border-radius:12px 12px 12px 3px}.news-message__header{padding:14px 16px;gap:10px}.news-message__channel{font-size:.77rem}.news-message__header time{font-size:.65rem}.news-message__mark{width:33px;height:33px;flex-basis:33px;font-size:.9rem}.news-message__body{padding:18px 17px;font-size:.91rem;line-height:1.85}.news-message__body h3{font-size:1rem}.news-message__footer{padding:12px 17px;font-size:.68rem}.news-message .telegram-media{gap:2px}.news-message .telegram-media img{max-height:380px}}
+html.a11y-large .news-message{background:#fff;border:2px solid #111}
+html.a11y-large .news-message__body,html.a11y-large .news-message__channel,html.a11y-large .news-message__header time{color:#111}
+
+/* Homepage: one lead story and three smaller recent posts. Archive stays a feed. */
+#newsPreview,.home-playground #newsPreview{max-width:none;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px 26px;align-items:start}
+#newsPreview .news-message--lead{grid-column:1;grid-row:span 3}
+#newsPreview .news-message--lead:only-child{grid-column:1 / -1;grid-row:auto;width:100%;max-width:820px;justify-self:center}
+#newsPreview .news-message--side{grid-column:2;display:grid;grid-template-columns:100px minmax(0,1fr);gap:0;border-radius:10px 10px 10px 3px}
+#newsPreview .news-message--side .news-message__header{grid-column:2;padding:13px 15px 7px;gap:0}
+#newsPreview .news-message--side .news-message__mark{display:none}
+#newsPreview .news-message--side .news-message__channel{font-size:.68rem}
+#newsPreview .news-message--side .news-message__header time{font-size:.62rem}
+#newsPreview .news-message--side>.telegram-media{grid-column:1;grid-row:1 / 4;display:block;background:#e5eadd;height:100%;min-height:150px}
+#newsPreview .news-message--side .telegram-media>figure:not(:first-child){display:none}
+#newsPreview .news-message--side .telegram-media>figure:first-child{height:100%}
+#newsPreview .news-message--side .telegram-media img{height:100%;min-height:150px;object-fit:cover}
+#newsPreview .news-message--side .news-message__body{grid-column:2;padding:4px 15px 12px;font-size:.78rem;line-height:1.7}
+#newsPreview .news-message--side .news-message__body h3{font-size:.87rem;line-height:1.4;margin-bottom:8px}
+#newsPreview .news-message--side .telegram-text{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+#newsPreview .news-message--side .news-message__footer{grid-column:2;font-size:.62rem;padding:8px 15px}
+#newsPreview .news-message--side:hover .telegram-text,#newsPreview .news-message--side:focus-within .telegram-text{-webkit-line-clamp:unset;display:block}
+#newsPreview .news-message--side:not(:has(>.telegram-media)){grid-template-columns:1fr}
+#newsPreview .news-message--side:not(:has(>.telegram-media))>*{grid-column:1}
+@media(max-width:800px){#newsPreview,.home-playground #newsPreview{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px}#newsPreview .news-message--side{grid-template-columns:75px 1fr}#newsPreview .news-message--side .news-message__body{padding:4px 12px 12px}#newsPreview .news-message--side .news-message__header{padding-inline:12px}}
+@media(max-width:580px){#newsPreview,.home-playground #newsPreview{grid-template-columns:1fr;gap:18px}#newsPreview .news-message--lead,#newsPreview .news-message--side{grid-column:1;grid-row:auto}#newsPreview .news-message--side{grid-template-columns:85px 1fr}#newsPreview .news-message--side .telegram-text{display:block;-webkit-line-clamp:unset}#newsPreview .news-message--side .news-message__body{font-size:.8rem}}
+html.a11y-large #newsPreview{grid-template-columns:1fr}
+html.a11y-large #newsPreview .news-message--side,html.a11y-large #newsPreview .news-message--lead{grid-column:1;grid-row:auto}
+html.a11y-large #newsPreview .telegram-text{-webkit-line-clamp:unset;display:block}
+
+/* One consistently framed photograph per publication. */
+.news-message .telegram-media>figure:only-child{grid-column:1 / -1;width:100%}
+.news-message .telegram-media img{aspect-ratio:16 / 10;object-fit:cover;object-position:center 58%}

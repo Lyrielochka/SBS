@@ -4,10 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Контакты — Государственное учреждение образования «Урицкая средняя школа»</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../assets/css/style.css" />
+  <link rel="stylesheet" href="../assets/css/redesign.css?v=20261109-2" />
+  <link rel="stylesheet" href="../assets/css/school-2026.css?v=20261109-7" />
 </head>
 <body data-base="../">
   <a class="skip-link" href="#main" data-i18n="skip.link">Перейти к содержимому</a>
@@ -83,9 +82,15 @@
     <section class="section section--tight">
       <div class="container">
         <div class="card">
-          <h2>Карта</h2>
-          <iframe title="Карта" src="about:blank" width="100%" height="320" style="border:0; background: #F6F8FA;" aria-label="Карта (заглушка)"></iframe>
-          <p class="card__meta">Здесь будет интерактивная карта (TODO).</p>
+          <h2>Как добраться</h2>
+          <p class="card__text">Урицкая средняя школа, агрогородок Урицкое, ул. Тенистая, 10</p>
+          <iframe
+            title="Урицкая средняя школа на Яндекс Картах"
+            src="https://yandex.by/map-widget/v1/?oid=1251270254&amp;z=16"
+            width="100%" height="420" loading="lazy"
+            style="display:block; width:100%; height:clamp(280px, 55vw, 420px); border:0; background:#e8eee5;"
+          ></iframe>
+          <a class="btn btn--ghost" href="https://yandex.by/maps/org/uritskaya_srednyaya_shkola/1251270254/" target="_blank" rel="noopener">Открыть в Яндекс Картах</a>
         </div>
       </div>
     </section>
@@ -94,7 +99,7 @@
       <div class="container">
         <div class="card">
           <h2>Форма обратной связи</h2>
-          <form data-validate>
+          <form id="contactForm" action="mailto:uritskoe_school@grumk.by" method="post" enctype="text/plain" aria-describedby="contactFormHint">
             <div class="form-row">
               <div class="input-group">
                 <label class="label" for="contactName">ФИО</label>
@@ -113,9 +118,8 @@
               <label class="label" for="contactMessage">Сообщение</label>
               <textarea class="textarea" id="contactMessage" name="message" rows="5" required></textarea>
             </div>
-            <p class="card__meta">Отправка сообщений будет настроена позже. Получатель: uritskoe_school@grumk.by (TODO).</p>
-            <button class="btn btn--primary" type="submit">Отправить</button>
-            <div class="form-error" data-form-status aria-live="polite"></div>
+            <p class="card__text" id="contactFormHint">Откроется черновик письма на <a href="mailto:uritskoe_school@grumk.by">uritskoe_school@grumk.by</a>. Проверьте его и нажмите «Отправить» в почтовом приложении.</p>
+            <button class="btn btn--primary" type="submit">Открыть письмо</button>
           </form>
         </div>
       </div>
@@ -123,7 +127,9 @@
   </main>
   <div data-include="../partials/footer.html"></div>
   <script src="../assets/js/includes.js"></script>
-  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/main.js?v=20261110-1"></script>
+  <script src="../assets/js/school-2026.js?v=20261109-7"></script>
+  <script src="../assets/js/contact-form.js?v=2"></script>
   <button class="back-nav" type="button" data-back-button aria-label="Назад" data-i18n-attr="aria-label:back.label">
     <svg viewBox="0 0 24 24" aria-hidden="true">
       <path d="M19 12H7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />

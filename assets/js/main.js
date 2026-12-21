@@ -21,7 +21,14 @@
     'teachers',
     'gallery',
     'contacts',
-    'appeals'
+    'appeals',
+    'institution',
+    'life',
+    'one-window',
+    'safety',
+    'procedures',
+    'admissions',
+    'archive'
   ];
 
   function isHomePath(pathname) {
@@ -106,6 +113,16 @@
       const value = t(key, fallback);
       if (value !== undefined) {
         el.textContent = value;
+        if (key === 'hero.title' && String(value).includes(' — ')) {
+          const separator = String(value).indexOf(' — ');
+          const name = document.createElement('span');
+          name.className = 'hero__name';
+          name.textContent = String(value).slice(0, separator);
+          const statement = document.createElement('span');
+          statement.className = 'hero__statement';
+          statement.textContent = String(value).slice(separator);
+          el.replaceChildren(name, statement);
+        }
       }
     });
     document.querySelectorAll('[data-i18n-html]').forEach((el) => {
@@ -215,7 +232,7 @@
 
   function highlightActiveNav() {
     const path = window.location.pathname;
-    const isHome = path.endsWith('/index.html') && !sectionNames.some((name) => path.includes(`/${name}/`));
+    const isHome = isHomePath(path);
 
     document.querySelectorAll('.nav__link[data-section]').forEach((link) => {
       const section = link.dataset.section;
@@ -227,6 +244,7 @@
       }
       if (isActive) {
         link.classList.add('is-active');
+        link.setAttribute('aria-current', 'page');
       }
     });
   }
@@ -253,6 +271,13 @@
         header.classList.remove('is-open');
         toggle.setAttribute('aria-expanded', 'false');
       });
+    });
+    header.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && header.classList.contains('is-open')) {
+        header.classList.remove('is-open');
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.focus();
+      }
     });
   }
 
@@ -301,7 +326,7 @@
     };
     window.addEventListener('scroll', onScroll, { passive: true });
     button.addEventListener('click', () => {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior: document.documentElement.classList.contains('motion-off') || window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
     });
     onScroll();
   }
@@ -448,6 +473,15 @@
     return getMonthFormatter().format(new Date(isoDate));
   }
 
+  function escapeHTML(value) {
+    return String(value ?? '').replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
+  }
+
+  function newsText(item, field) {
+    const value = field === 'title' ? (pickText(item, 'editorialTitle') || pickText(item, field)) : pickText(item, field);
+    return item?.importSource === 'telegram' ? escapeHTML(value) : value;
+  }
+
   function pickText(item, field) {
     if (!item || !field) {
       return '';
@@ -479,10 +513,6 @@
     const dateText = formatDate(item.date);
     if (dateText) {
       parts.push(dateText);
-    }
-    const author = pickText(item, 'author');
-    if (author) {
-      parts.push(`${t('meta.author', 'Автор')}: ${author}`);
     }
     return parts.join(' • ');
   }
@@ -577,9 +607,10 @@
     emptyText,
     pageSize,
     infoEl,
-    searchFn
+    searchFn,
+    initialPage = 1
   }) {
-    let currentPage = 1;
+    let currentPage = initialPage;
     let currentQuery = '';
     let currentFilter = filterValue || 'all';
 
@@ -627,12 +658,48 @@
 
     return {
       update,
+      setPage: (value) => { currentPage = Math.max(1, value); update(); },
       setFilter: (value) => {
         currentFilter = value || 'all';
         currentPage = 1;
         update();
       }
     };
+  }
+
+  function renderNewsMessage(item, base) {
+    const content = document.createElement('div');
+    content.innerHTML = pickText(item, 'contentHtml') || `<p>${escapeHTML(pickText(item, 'summary'))}</p>`;
+    const mediaBase = new URL(`${base}news/`, location.href);
+    content.querySelectorAll('script,iframe,object,embed,style').forEach(el => el.remove());
+    content.querySelectorAll('*').forEach(el => {
+      [...el.attributes].forEach(attr => { if (attr.name.startsWith('on')) el.removeAttribute(attr.name); });
+      ['src', 'href', 'poster'].forEach(attr => {
+        if (!el.hasAttribute(attr)) return;
+        try {
+          const url = new URL(el.getAttribute(attr), mediaBase);
+          if (!['http:', 'https:'].includes(url.protocol)) el.removeAttribute(attr);
+          else el.setAttribute(attr, url.href);
+        } catch { el.removeAttribute(attr); }
+      });
+    });
+    const gallery = content.querySelector('.telegram-media');
+    if (gallery) {
+      gallery.querySelectorAll('figure:has(img)').forEach((figure, index) => { if (index > 0) figure.remove(); });
+    }
+    const media = gallery?.outerHTML || '';
+    gallery?.remove();
+    const source = content.querySelector('.telegram-source');
+    const sourceHTML = source?.innerHTML || '';
+    source?.remove();
+    const title = pickText(item, 'editorialTitle');
+    const files = (item.attachments || []).map(file => `<a href="${escapeHTML(prefixBase(base, file.file))}" download>${escapeHTML(file.name)}</a>`).join('');
+    return `<article class="news-message" id="news-${Number(item.id)}">
+      <header class="news-message__header"><span class="news-message__mark" aria-hidden="true">У</span><div><span class="news-message__channel">Урицкая средняя школа</span><time datetime="${escapeHTML(item.date)}">${escapeHTML(formatDate(item.date))}</time></div></header>
+      ${media}
+      <div class="news-message__body">${title ? `<h3>${escapeHTML(title)}</h3>` : ''}${content.innerHTML}${files ? `<div class="news-message__files">${files}</div>` : ''}</div>
+      ${sourceHTML ? `<footer class="news-message__footer">${sourceHTML}</footer>` : ''}
+    </article>`;
   }
 
   function initIndexPage() {
@@ -651,30 +718,10 @@
     ]).then(([news, announcements, links]) => {
       if (newsPreview) {
         const items = news
-          .slice()
+          .filter((item) => item.importSource !== 'local-bot-test')
           .sort((a, b) => new Date(b.date) - new Date(a.date))
-          .slice(0, 6);
-        newsPreview.innerHTML = items
-          .map((item) => {
-            const title = pickText(item, 'title');
-            const summary = pickText(item, 'summary');
-            const tags = pickArray(item, 'tags');
-            const imageSrc = resolveNewsImage(item, base);
-            const imageMarkup = imageSrc
-              ? `<div class="card__media"><img src="${imageSrc}" alt="${title}" loading="lazy" width="640" height="360" /></div>`
-              : '';
-            return `
-              <article class="card">
-                ${imageMarkup}
-                <p class="card__meta">${formatMeta(item)}</p>
-                <h3 class="card__title">${title}</h3>
-                <p class="card__text">${summary}</p>
-                <div class="card__tags">${tags.map((tag) => `<span class="badge">${tag}</span>`).join('')}</div>
-                <a class="btn btn--ghost" href="${base}news/post.html?id=${item.id}">${t('news.more', 'Подробнее')}</a>
-              </article>
-            `;
-          })
-          .join('');
+          .slice(0, 4);
+        newsPreview.innerHTML = items.map((item, index) => renderNewsMessage(item, base).replace('class="news-message"', `class="news-message ${index === 0 ? 'news-message--lead' : 'news-message--side'}"${index ? ' tabindex="0"' : ''}`)).join('');
       }
 
       if (announcementsPreview) {
@@ -685,8 +732,8 @@
         announcementsPreview.innerHTML = items
           .map(
             (item) => {
-              const title = pickText(item, 'title');
-              const summary = pickText(item, 'summary');
+              const title = newsText(item, 'title');
+              const summary = newsText(item, 'summary');
               return `
                 <article class="card">
                   <p class="card__meta">${formatDate(item.date)}</p>
@@ -731,6 +778,7 @@
 
     const base = getBase();
     fetchJSON(`${base}data/news.json`).then((items) => {
+      items.sort((a, b) => new Date(b.date) - new Date(a.date));
       const tags = Array.from(new Set(items.flatMap((item) => pickArray(item, 'tags'))));
       if (tagFilter) {
         tagFilter.innerHTML = [`<option value="all">${t('news.tag.all', 'Все теги')}</option>`]
@@ -743,31 +791,25 @@
         listEl,
         paginationEl,
         searchInput,
-        renderItem: (item) => {
-          const title = pickText(item, 'title');
-          const summary = pickText(item, 'summary');
-          const tagsList = pickArray(item, 'tags');
-          const imageSrc = resolveNewsImage(item, base);
-          const imageMarkup = imageSrc
-            ? `<div class="card__media"><img src="${imageSrc}" alt="${title}" loading="lazy" width="640" height="360" /></div>`
-            : '';
-          return `
-            <article class="card">
-              ${imageMarkup}
-              <p class="card__meta">${formatMeta(item)}</p>
-              <h3 class="card__title">${title}</h3>
-              <p class="card__text">${summary}</p>
-              <div class="card__tags">${tagsList.map((tag) => `<span class="badge">${tag}</span>`).join('')}</div>
-              <a class="btn btn--ghost" href="${base}news/post.html?id=${item.id}">${t('news.read', 'Читать')}</a>
-            </article>
-          `;
-        },
+        renderItem: (item) => renderNewsMessage(item, base),
+        initialPage: Math.floor(Math.max(0, items.findIndex(item => `#news-${item.id}` === location.hash)) / 6) + 1,
+        searchFn: item => `${pickText(item, 'editorialTitle')} ${pickText(item, 'title')} ${pickText(item, 'summary')}`,
         emptyText: t('news.notfound', 'Новости не найдены.'),
         pageSize: 6,
         infoEl
       });
 
       list.update();
+
+      const revealNews = () => {
+        if (!/^#news-\d+$/.test(location.hash)) return;
+        const index = items.findIndex(item => `#news-${item.id}` === location.hash);
+        if (index < 0) return;
+        list.setPage(Math.floor(index / 6) + 1);
+        requestAnimationFrame(() => document.getElementById(location.hash.slice(1))?.scrollIntoView({ block: 'start' }));
+      };
+      revealNews();
+      window.addEventListener('hashchange', revealNews);
 
       if (tagFilter) {
         tagFilter.addEventListener('change', (event) => {
@@ -796,8 +838,8 @@
         paginationEl,
         searchInput,
         renderItem: (item) => {
-          const title = pickText(item, 'title');
-          const summary = pickText(item, 'summary');
+          const title = newsText(item, 'title');
+          const summary = newsText(item, 'summary');
           return `
             <article class="card">
               <p class="card__meta">${formatDate(item.date)}</p>
@@ -902,7 +944,7 @@
         return;
       }
       const titleEl = document.getElementById('postTitle');
-      const titleText = pickText(item, 'title') || titleFallback;
+      const titleText = pickText(item, 'editorialTitle') || pickText(item, 'title') || titleFallback;
       if (titleEl) {
         titleEl.textContent = titleText;
       }
@@ -933,6 +975,10 @@
         ${attachments}
         <a class="btn btn--secondary" href="${prefixBase(base, backLink)}">${t('post.back', 'Назад к списку')}</a>
       `;
+      if (containerId === 'newsPost') {
+        document.title = `${titleText} — Урицкая средняя школа`;
+        document.dispatchEvent(new CustomEvent('news:ready', { detail: { item } }));
+      }
     }).catch(() => {
       container.innerHTML = `<p class="notice">${t('post.loadfail', 'Не удалось загрузить материал.')}</p>`;
     });
@@ -1138,8 +1184,8 @@
         .slice(0, 8)
         .map((item) => `
           <a class="site-search__item" href="${prefixBase(base, item.url)}">
-            <span class="site-search__title">${item.title}</span>
-            <span class="site-search__excerpt">${item.excerpt || ''}</span>
+            <span class="site-search__title">${escapeHTML(item.title)}</span>
+            <span class="site-search__excerpt">${escapeHTML(item.excerpt || '')}</span>
           </a>
         `)
         .join('');
@@ -1198,7 +1244,42 @@
     applyBasePaths();
     highlightActiveNav();
     setYear();
+    const currentDate = document.querySelector('[data-current-date]');
+    if (currentDate) {
+      const now = new Date();
+      currentDate.dateTime = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+      currentDate.textContent = new Intl.DateTimeFormat(getLocale(), { weekday: 'long', day: 'numeric', month: 'long' }).format(now);
+    }
+    document.querySelectorAll('[data-achievement-step]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const viewport = document.querySelector('.achievements__viewport');
+        if (viewport) viewport.scrollBy({ left: Number(button.dataset.achievementStep) * viewport.clientWidth * .75, behavior: document.documentElement.classList.contains('motion-off') || window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+      });
+    });
+    const achievementViewport = document.querySelector('.achievements__viewport');
+    if (achievementViewport) {
+      const updateAchievementControls = () => {
+        document.querySelectorAll('[data-achievement-step]').forEach((button) => {
+          button.disabled = Number(button.dataset.achievementStep) < 0
+            ? achievementViewport.scrollLeft < 2
+            : achievementViewport.scrollLeft + achievementViewport.clientWidth >= achievementViewport.scrollWidth - 2;
+        });
+      };
+      achievementViewport.addEventListener('scroll', updateAchievementControls, { passive: true });
+      window.addEventListener('resize', updateAchievementControls);
+      updateAchievementControls();
+    }
     setupMenu();
+    const ticker = document.querySelector('.ticker');
+    const tickerPause = document.querySelector('.ticker__pause');
+    if (ticker && tickerPause) {
+      tickerPause.addEventListener('click', () => {
+        const paused = ticker.classList.toggle('is-paused');
+        tickerPause.setAttribute('aria-pressed', String(paused));
+        tickerPause.setAttribute('aria-label', paused ? 'Продолжить бегущую строку' : 'Приостановить бегущую строку');
+        tickerPause.textContent = paused ? '▶' : 'Ⅱ';
+      });
+    }
     setupA11yToggle();
     setupStickyHeader();
     setupBackToTop();

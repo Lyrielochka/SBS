@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html xmlns:x="urn:schemas-microsoft-com:office:excel">
+<head>
+<meta charset="utf-8">
+<!--[if gte mso 9]>
+<xml>
+ <x:ExcelWorkbook>
+  <x:ExcelWorksheets>
+   <x:ExcelWorksheet>
+    <x:Name>Расписание</x:Name>
+    <x:WorksheetOptions>
+     <x:DisplayGridlines/>
+    </x:WorksheetOptions>
+   </x:ExcelWorksheet>
+  </x:ExcelWorksheets>
+ </x:ExcelWorkbook>
+</xml>
+<![endif]-->
+<style>
+    table { border-collapse: collapse; font-family: Arial, sans-serif; font-size: 8pt; text-align: center; }
+    td, th { border: 1px solid #000; padding: 3px; vertical-align: middle; }
+    th { background-color: #f2f2f2; font-weight: bold; }
+    .vert {
+        writing-mode: vertical-rl;
+        text-orientation: upright;
+        mso-rotate: 90;
+        font-weight: bold;
+        background-color: #e6e6e6;
+        letter-spacing: 2px;
+        width: 25px;
+    }
+    .time-col { width: 65px; font-size: 7.5pt; }
+    .empty { width: 15px; border: none; background-color: #fff; }
+    .footer { text-align: left; font-family: "Courier New", Courier, monospace; font-weight: bold; margin-top: 20px; font-size: 10pt; }
+    .bottom-row { font-weight: bold; font-size: 9pt; background-color: #fff; }
+</style>
+</head>
+<body>
+
+<table>
+    <thead>
+        <tr>
+            <!-- 5 классы -->
+            <th></th>
+            <th></th>
+            <th class="time-col">Время</th>
+            <th>5 "А"</th><th>5 "Б"</th><th>5 "В"</th><th>5 "Г"</th>
+            <th class="empty"></th>
+            
+            <!-- 7 классы -->
+            <th></th>
+            <th></th>
+            <th>7 "А"</th><th>7 "Б"</th><th>7 "В"</th><th>7 "Г"</th>
+            <th class="empty"></th>
+            
+            <!-- 9 классы -->
+            <th></th>
+            <th></th>
+            <th>9 "А"</th><th>9 "Б"</th><th>9 "В"</th><th>9 "Г"</th>
+            <th class="empty"></th>
+            
+            <!-- 10 классы -->
+            <th></th>
+            <th></th>
+            <th colspan="2">М-Ф 10 «А» / Х-Б</th>
+            <th colspan="2">Рус.-Общ. 10 «Б» Базовый</th>
+            <th class="empty"></th>
+
+            <!-- 11 классы -->
+            <th></th>
+            <th></th>
+            <th colspan="2">М-Ф 11 «А» / Англ.-Рус.</th>
+            <th>11 «Г»</th>
+        </tr>
+    </thead>
+    <tbody>
+        <!-- ПОНЕДЕЛЬНИК -->
+        <tr>
+            <td rowspan="7" class="vert">Понедельник</td>
+            <td>1</td><td class="time-col">8.00 - 8.45</td>
+            <td>Русская литература 16</td><td>Физическая культура и здоровье</td><td>Математика 25</td><td>Физическая культура и здоровье</td>
+            <td class="empty"></td>
+            
+            <td rowspan="7" class="vert">Понедельник</td>
+            <td>1</td>
+            <td>Химия 11</td><td>Иностранный язык</td><td>Биология 12</td><td>Математика 26</td>
+            <td class="empty"></td>
+            
+            <td rowspan="7" class="vert">Понедельник</td>
+            <td>1</td>
+            <td>Русская литература 35</td><td>Белорусская литература 36</td><td>Белорусская литература 34</td><td>География 13</td>
+            <td class="empty"></td>
+            
+            <td rowspan="7" class="vert">Понедельник</td>
+            <td>1</td>
+            <td>Физика 33</td><td>Математика 224</td><td>Обществоведение 31</td><td>Русский язык 15</td>
+            <td class="empty"></td>
+
+            <td rowspan="7" class="vert">Понедельник</td>
+            <td>1</td>
+            <td colspan="2">Белорусская литература 38</td>
+            <td>Физика 22</td>
+        </tr>
+        <tr>
+            <td>2</td><td class="time-col">8.55 - 9.40</td>
+            <td>Математика 2-5</td><td>Белорусский язык 38</td><td>Иностранный язык</td><td>Русский язык 16</td>
+            <td class="empty"></td>
+            
+            <td>2</td>
+            <td>Физическая культура и здоровье</td><td>Биология 12</td><td>Химия 11</td><td>Физика 22</td>
+            <td class="empty"></td>
+            
+            <td>2</td>
+            <td>Русский язык 35</td><td>География 13</td><td>Белорусский язык 34</td><td>Белорусский язык 36</td>
+            <td class="empty"></td>
+            
+            <td>2</td>
+            <td colspan="2">Русский язык 15</td><td colspan="2">Математика 24</td>
+            <td class="empty"></td>
+
+            <td>2</td>
+            <td colspan="2">Инностранный язык</td>
+            <td>Инностранный язык</td>
+        </tr>
+        <tr>
+            <td>3</td><td class="time-col">9.55 - 10.40</td>
+            <td>Иностранный язык</td><td>Математика 25</td><td>Русский язык 16</td><td>Белорусский язык 14</td>
+            <td class="empty"></td>
+            
+            <td>3</td>
+            <td>Русский язык 35</td><td>Химия 11</td><td>Физика 22</td><td>Физическая культура и здоровье</td>
+            <td class="empty"></td>
+            
+            <td>3</td>
+            <td>География 13</td><td>Физическая культура и здоровье</td><td>Физическая культура и здоровье</td><td>Белорусская литература 36</td>
+            <td class="empty"></td>
+            
+            <td>3</td>
+            <td>Математика 24</td><td>Физика 33</td><td>Русский язык 15</td><td>Обществоведение 31</td>
+            <td class="empty"></td>
+
+            <td>3</td>
+            <td colspan="2">Белорусский язык 38</td>
+            <td>Биология 12</td>
+        </tr>
+        <tr>
+            <td>4</td><td class="time-col">10.55 - 11.40</td>
+            <td>Русский язык 15</td><td>Иностранный язык</td><td>Физическая культура и здоровье</td><td>Математика 25</td>
+            <td class="empty"></td>
+            
+            <td>4</td>
+            <td>Русская литература 35</td><td>Математика 26</td><td>Математика 26</td><td>Белорусский язык 38</td>
+            <td class="empty"></td>
+            
+            <td>4</td>
+            <td>Физическая культура и здоровье</td><td>Белорусский язык 36</td><td>Иностранный язык</td><td>Трудовое обучение 16/17</td>
+            <td class="empty"></td>
+            
+            <td>4</td>
+            <td colspan="2">Обществоведение 31</td><td colspan="2">Физика 22</td>
+            <td class="empty"></td>
+
+            <td>4</td>
+            <td>Математика 13</td><td>Физика 33</td>
+            <td>Физическая культура и здоровье</td>
+        </tr>
+        <tr>
+            <td>5</td><td class="time-col">11.50 - 12.35</td>
+            <td>Физическая культура и здоровье</td><td>Белорусская литература 38</td><td>Русская литература 15</td><td>Иностранный язык</td>
+            <td class="empty"></td>
+            
+            <td>5</td>
+            <td>Математика 24</td><td>Физика 22</td><td>Русский язык 35</td><td>Биология 32</td>
+            <td class="empty"></td>
+            
+            <td>5</td>
+            <td>Трудовое обучение 16/17</td><td>Математика 14</td><td>География 13</td><td>Математика 26</td>
+            <td class="empty"></td>
+            
+            <td>5</td>
+            <td colspan="2">Инностранный язык</td><td colspan="2">Физическая культура и здоровье</td>
+            <td class="empty"></td>
+
+            <td>5</td>
+            <td>Физика 33</td><td>Математика 26</td>
+            <td>Белорусский язык 36</td>
+        </tr>
+        <tr>
+            <td>6</td><td class="time-col">12.45 - 13.30</td>
+            <td></td><td></td><td></td><td></td>
+            <td class="empty"></td>
+            
+            <td>6</td>
+            <td>Физика 22</td><td>Искусство 14</td><td>Русская литература 35</td><td>Химия 11</td>
+            <td class="empty"></td>
+            
+            <td>6</td>
+            <td>Математика 24</td><td>Трудовое обучение 16/17</td><td>Математика 26</td><td>Биология 32</td>
+            <td class="empty"></td>
+            
+            <td>6</td>
+            <td colspan="2">Физическая культура и здоровье</td><td colspan="2">Инностранный язык</td>
+            <td class="empty"></td>
+
+            <td>6</td>
+            <td colspan="2">Обществоведение 31</td>
+            <td>Белорусская литература 36</td>
+        </tr>
+        <tr>
+            <td>7</td><td class="time-col">13.50 - 14.35</td>
+            <td></td><td></td><td></td><td></td> <!-- Убрана История 13 из понедельника 5Г -->
+            <td class="empty"></td>
+            
+            <td>7</td>
+            <td></td><td></td><td></td><td></td>
+            <td class="empty"></td>
+            
+            <td>7</td>
+            <td></td><td></td><td>Трудовое обучение 16/17</td><td></td>
+            <td class="empty"></td>
+            
+            <td>7</td>
+            <td colspan="2"></td><td colspan="2">15.00 – Трудовое обучение</td>
+            <td class="empty"></td>
+
+            <td>7</td>
+            <td colspan="2">Физическая культура и здоровье</td>
+            <td></td>
+        </tr>
+
+        <!-- ВТОРНИК -->
+        <tr>
+            <td rowspan="7" class="vert">Вторник</td>
+            <td>1</td><td class="time-col">8.00 - 8.45</td>
+            <td>Трудовое обучение 16/17</td><td>Русский язык 32</td><td>Белорусская литература 36</td><td>История 13</td> <!-- История перенесена сюда -->
+            <td class="empty"></td>
+            
+            <td rowspan="7" class="vert">Вторник</td>
+            <td>1</td>
+            <td>Искусство 12</td><td>Физическая культура и здоровье</td><td>Иностранный язык</td><td>Русская литература 15</td>
+            <td class="empty"></td>
+            
+            <td rowspan="7" class="vert">Вторник</td>
+            <td>1</td>
+            <td>Обществоведение 31</td><td>Иностранный язык</td><td>Химия 11</td><td>Обществоведение 14</td>
+            <td class="empty"></td>
+            
+            <td rowspan="7" class="vert">Вторник</td>
+            <td>1</td>
+            <td colspan="2">Информатика</td><td colspan="2">Белорусская литература 38</td>
+            <td class="empty"></td>
+
+            <td rowspan="7" class="vert">Вторник</td>
+            <td>1</td>
+            <td>Математика 25</td><td>Русский язык 35</td>
+            <td>Математика 24</td>
+        </tr>
+        <tr>
+            <td>2</td><td class="time-col">8.55 - 9.40</td>
+            <td>Белорусский язык 36</td><td>Трудовое обучение 16/17</td><td>Математика 24</td><td>Русский язык 32</td>
+            <td class="empty"></td>
+            
+            <td>2</td>
+            <td>Иностранный язык</td><td>Математика 26</td><td>Искусство 31</td><td>Всемирная история 13</td>
+            <td class="empty"></td>
+            
+            <td>2</td>
+            <td>Иностранный язык</td><td>Русский язык 15</td><td>Обществоведение 14</td><td>Химия 11</td>
+            <td class="empty"></td>
+            
+            <td>2</td>
+            <td colspan="2">Белорусская литература 38</td><td colspan="2">Биология 12</td>
+            <td class="empty"></td>
+
+            <td>2</td>
+            <td>Математика 25</td><td>Русский язык 35</td>
+            <td>Информатика</td>
+        </tr>
+        <tr>
+            <td>3</td><td class="time-col">9.55 - 10.40</td>
+            <td>Математика 25</td><td>Математика 24</td><td>Белорусский язык 36</td><td>Русская литература 32</td>
+            <td class="empty"></td>
+            
+            <td>3</td>
+            <td>Всемирная история 14</td><td>Иностранный язык</td><td>Всемирная история 31</td><td>Иностранный язык</td>
+            <td class="empty"></td>
+            
+            <td>3</td>
+            <td>Химия 11</td><td>Русская литература 15</td><td>Математика 13</td><td>Физическая культура и здоровье</td>
+            <td class="empty"></td>
+            
+            <td>3</td>
+            <td>Физика 22</td><td>Биология 12</td><td colspan="2">Математика 26</td>
+            <td class="empty"></td>
+
+            <td>3</td>
+            <td colspan="2">Информатика</td>
+            <td>Русский язык 35</td>
+        </tr>
+        <tr>
+            <td>4</td><td class="time-col">10.55 - 11.40</td>
+            <td>Белорусская литература 36</td><td>История 14</td><td>Трудовое обучение 16/17</td><td>Математика 1-2</td>
+            <td class="empty"></td>
+            
+            <td>4</td>
+            <td>Биология 32</td><td>Всемирная история 31</td><td>Математика 24</td><td>Русский язык 15</td>
+            <td class="empty"></td>
+            
+            <td>4</td>
+            <td>Белорусский язык 38</td><td>Химия 11</td><td>Физика 22</td><td>Иностранный язык</td>
+            <td class="empty"></td>
+            
+            <td>4</td>
+            <td>Математика 25</td><td>Математика 26</td><td colspan="2">Информатика</td>
+            <td class="empty"></td>
+
+            <td>4</td>
+            <td>Русский язык 35</td><td>Инностранный язык</td>
+            <td>Физическая культура и здоровье</td>
+        </tr>
+        <tr>
+            <td>5</td><td class="time-col">11.50 - 12.35</td>
+            <td>ОБЖ 34</td><td>Русская литература 32</td><td>История 14</td><td>Трудовое обучение 16/17</td>
+            <td class="empty"></td>
+            
+            <td>5</td>
+            <td>Математика 25</td><td>Русский язык 15</td><td>Белорусский язык 36</td><td>Математика 26</td>
+            <td class="empty"></td>
+            
+            <td>5</td>
+            <td>Белорусская литература 38</td><td>Математика 24</td><td>Русская литература 13</td><td>Физика 22</td>
+            <td class="empty"></td>
+            
+            <td>5</td>
+            <td>Биология 12</td><td>Химия 11</td><td colspan="2">ИБ в контексте ВИ 31</td>
+            <td class="empty"></td>
+
+            <td>5</td>
+            <td colspan="2">Физическая культура и здоровье</td>
+            <td>Русская литература 35</td>
+        </tr>
+        <tr>
+            <td>6</td><td class="time-col">12.45 - 13.30</td>
+            <td>История 14</td><td></td><td>ОБЖ 12</td><td>Искусство 13</td>
+            <td class="empty"></td>
+            
+            <td>6</td>
+            <td>Белорусский язык 36</td><td>Русская литература 15</td><td>Физическая культура и здоровье</td><td>Физическая культура и здоровье</td>
+            <td class="empty"></td>
+            
+            <td>6</td>
+            <td>Математика 24</td><td>Физика 22</td><td>Русский язык 13</td><td>Математика 26</td>
+            <td class="empty"></td>
+            
+            <td>6</td>
+            <td colspan="2">История Беларуси в контексте всемирной истории 31</td><td colspan="2">Черчение 16</td>
+            <td class="empty"></td>
+
+            <td>6</td>
+            <td colspan="2">Русская литература 13</td>
+            <td></td>
+        </tr>
+        <tr>
+            <td>7</td><td class="time-col">13.50 - 14.35</td>
+            <td></td><td></td><td></td><td></td>
+            <td class="empty"></td>
+            
+            <td>7</td>
+            <td></td><td></td><td></td><td></td>
+            <td class="empty"></td>
+            
+            <td>7</td>
+            <td>Физика 22</td><td>Обществоведение 31</td><td></td><td></td>
+            <td class="empty"></td>
+            
+            <td>7</td>
+            <td colspan="2">Черчение 16</td><td colspan="2"></td>
+            <td class="empty"></td>
+
+            <td>7</td>
+            <td colspan="2"></td>
+            <td>15.00-Трудовое обучение</td>
+        </tr>
+
+        <!-- СРЕДА -->
+        <tr>
+            <td rowspan="7" class="vert">Среда</td>
+            <td>1</td><td class="time-col">8.00 - 8.45</td>
+            <td>Русская литература 35</td><td>Математика 25</td><td>Физическая культура и здоровье</td><td>Иностранный язык</td>
+            <td class="empty"></td>
+            
+            <td rowspan="7" class="vert">Среда</td>
+            <td>1</td>
+            <td>Биология 32</td><td>История Беларуси 24</td><td>Белорусский язык 36</td><td>История Беларуси 14</td>
+            <td class="empty"></td>
+            
+            <td rowspan="7" class="vert">Среда</td>
+            <td>1</td>
+            <td>История Беларуси 31</td><td>География 13</td><td>Математика 26</td><td>Русская литература 16</td>
+            <td class="empty"></td>
+            
+            <td rowspan="7" class="vert">Среда</td>
+            <td>1</td>
+            <td>Физика 22</td><td>Биология 12</td><td>Русский язык 15</td><td>Трудовое обучение</td>
+            <td class="empty"></td>
+
+            <td rowspan="7" class="vert">Среда</td>
+            <td>1</td>
+            <td colspan="2">Белорусский язык 38</td>
+            <td>Химия 11</td>
+        </tr>
+        <tr>
+            <td>2</td><td class="time-col">8.55 - 9.40</td>
+            <td>Математика 24</td><td>Белорусский язык 38</td><td>Иностранный язык</td><td>Белорусская литература 32</td>
+            <td class="empty"></td>
+            
+            <td>2</td>
+            <td>История Беларуси 14</td><td>Белорусская литература 36</td><td>История Беларуси 34</td><td>Математика 26</td>
+            <td class="empty"></td>
+            
+            <td>2</td>
+            <td>Русский язык 35</td><td>История Беларуси 31</td><td>География 13</td><td>Русский язык 16</td>
+            <td class="empty"></td>
+            
+            <td>2</td>
+            <td>Химия 11</td><td>Физика 22</td><td>Русский язык 15</td><td>Трудовое обучение</td>
+            <td class="empty"></td>
+
+            <td>2</td>
+            <td colspan="2">Биология 12</td>
+            <td>Математика 25</td>
+        </tr>
+        <tr>
+            <td>3</td><td class="time-col">9.55 - 10.40</td>
+            <td>Русский язык 14</td><td>Иностранный язык</td><td>Математика 25</td><td>Белорусский язык 32</td>
+            <td class="empty"></td>
+            
+            <td>3</td>
+            <td>Белорусская литература 36</td><td>Математика 26</td><td>Трудовое обучение 16/17</td><td>Белорусский язык 38</td>
+            <td class="empty"></td>
+            
+            <td>3</td>
+            <td>Русская литература 35</td><td>Математика 24</td><td>Иностранный язык</td><td>География 13</td>
+            <td class="empty"></td>
+            
+            <td>3</td>
+            <td>Математика 33</td><td>Биология 12</td><td>Обществоведение 31</td><td>Русский язык 15</td>
+            <td class="empty"></td>
+
+            <td>3</td>
+            <td colspan="2">Химия 11</td>
+            <td>Астрономия 22</td>
+        </tr>
+        <tr>
+            <td>4</td><td class="time-col">10.55 - 11.40</td>
+            <td>Иностранный язык</td><td>Белорусская литература 38</td><td>Русский язык 35</td><td>Физическая культура и здоровье</td>
+            <td class="empty"></td>
+            
+            <td>4</td>
+            <td>Математика 13</td><td>Белорусский язык 36</td><td>Трудовое обучение 16/17</td><td>Биология 32</td>
+            <td class="empty"></td>
+            
+            <td>4</td>
+            <td>Математика 24</td><td>Биология 12</td><td>Искусство 14</td><td>Математика 26</td>
+            <td class="empty"></td>
+            
+            <td>4</td>
+            <td colspan="2">Русский язык 15</td><td colspan="2">Химия 11</td>
+            <td class="empty"></td>
+
+            <td>4</td>
+            <td>Физика 22</td><td>Математика 25</td>
+            <td>Физика 31</td>
+        </tr>
+        <tr>
+            <td>5</td><td class="time-col">11.50 - 12.35</td>
+            <td>Физическая культура и здоровье</td><td>Физическая культура и здоровье</td><td>Русская литература 35</td><td>Математика 26</td>
+            <td class="empty"></td>
+            
+            <td>5</td>
+            <td>Белорусский язык 36</td><td>Трудовое обучение 16/17</td><td>Математика 24</td><td>Иностранный язык</td>
+            <td class="empty"></td>
+            
+            <td>5</td>
+            <td>География 13</td><td>Физическая культура и здоровье</td><td>Биология 12</td><td>Иностранный язык</td>
+            <td class="empty"></td>
+            
+            <td>5</td>
+            <td colspan="2">Русская литература 15</td><td colspan="2">Физика 31</td>
+            <td class="empty"></td>
+
+            <td>5</td>
+            <td>Математика 25</td><td>Физика 22</td>
+            <td>История Беларуси в контексте всемирной истории 14</td>
+        </tr>
+        <tr>
+            <td>6</td><td class="time-col">12.45 - 13.30</td>
+            <td></td><td></td><td></td><td></td>
+            <td class="empty"></td>
+            
+            <td>6</td>
+            <td>Физическая культура и здоровье</td><td>Трудовое обучение 16/17</td><td>Белорусская литература 36</td><td>Белорусская литература 38</td>
+            <td class="empty"></td>
+            
+            <td>6</td>
+            <td>Биология 12</td><td>Иностранный язык</td><td>История Беларуси 14</td><td>Физическая культура и здоровье</td>
+            <td class="empty"></td>
+            
+            <td>6</td>
+            <td>Математика 25</td><td>Химия 11</td><td colspan="2">Русская литература 15</td>
+            <td class="empty"></td>
+
+            <td>6</td>
+            <td colspan="2">Астрономия 12</td>
+            <td>Белорусский язык 35</td>
+        </tr>
+        <tr>
+            <td>7</td><td class="time-col">13.50 - 14.35</td>
+            <td></td><td></td><td></td><td></td>
+            <td class="empty"></td>
+            
+            <td>7</td>
+            <td></td><td></td><td></td><td></td>
+            <td class="empty"></td>
+            
+            <td>7</td>
+            <td></td><td></td><td></td><td></td>
+            <td class="empty"></td>
+            
+            <td>7</td>
+            <td colspan="2"></td><td colspan="2"></td>
+            <td class="empty"></td>
+
+            <td>7</td>
+            <td colspan="2"></td>
+            <td>Физическая культура и здоровье</td>
+        </tr>
+
+        <!-- ЧЕТВЕРГ -->
+        <tr>
+            <td rowspan="7" class="vert">Четверг</td>
+            <td>1</td><td class="time-col">8.00 - 8.45</td>
+            <td>Иностранный язык</td><td>Русский язык 35</td><td>Белорусский язык 36</td><td>Математика 25</td>
+            <td class="empty"></td>
+            
+            <td rowspan="7" class="vert">Четверг</td>
+            <td>1</td>
+            <td>Физика 24</td><td>Информатика</td><td>География 12</td><td>Искусство 26</td>
+            <td class="empty"></td>
+            
+            <td rowspan="7" class="vert">Четверг</td>
+            <td>1</td>
+            <td>Искусство 31</td><td>Русская литература 15</td><td>Физика 22</td><td>Русская литература 16</td>
+            <td class="empty"></td>
+            
+            <td rowspan="7" class="vert">Четверг</td>
+            <td>1</td>
+            <td colspan="2">Физическая культура и здоровье</td><td colspan="2">Белорусская литература 38</td>
+            <td class="empty"></td>
+
+            <td rowspan="7" class="vert">Четверг</td>
+            <td>1</td>
+            <td colspan="2">География 13</td>
+            <td>Обществоведение 14</td>
+        </tr>
+        <tr>
+            <td>2</td><td class="time-col">8.55 - 9.40</td>
+            <td>Человек и мир 32</td><td>Иностранный язык</td><td>Математика 25</td><td>Русский язык 14</td>
+            <td class="empty"></td>
+            
+            <td>2</td>
+            <td>Физическая культура и здоровье</td><td>Белорусский язык 36</td><td>Информатика</td><td>Физика 24</td>
+            <td class="empty"></td>
+            
+            <td>2</td>
+            <td>Химия 11</td><td>Русский язык 15</td><td>Русский язык 35</td><td>Физика 22</td>
+            <td class="empty"></td>
+            
+            <td>2</td>
+            <td colspan="2">Белорусский язык 38</td><td colspan="2">Инностранный язык</td>
+            <td class="empty"></td>
+
+            <td>2</td>
+            <td colspan="2">История Беларуси в контексте всемирной истории 31</td>
+            <td>География 13</td>
+        </tr>
+        <tr>
+            <td>3</td><td class="time-col">9.55 - 10.40</td>
+            <td>Математика 25</td><td>Человек и мир 32</td><td>Иностранный язык</td><td>Русская литература 14</td>
+            <td class="empty"></td>
+            
+            <td>3</td>
+            <td>География 13</td><td>Математика 26</td><td>Физика 12</td><td>Информатика</td>
+            <td class="empty"></td>
+            
+            <td>3</td>
+            <td>Физическая культура и здоровье</td><td>Искусство 31</td><td>Русская литература 35</td><td>Русский язык 16</td>
+            <td class="empty"></td>
+            
+            <td>3</td>
+            <td>Физика 22</td><td>Химия 11</td><td colspan="2">Белорусский язык 38</td>
+            <td class="empty"></td>
+
+            <td>3</td>
+            <td colspan="2">Инностранный язык</td>
+            <td>Инностранный язык</td>
+        </tr>
+        <tr>
+            <td>4</td><td class="time-col">10.55 - 11.40</td>
+            <td>Белорусский язык 36</td><td>Искусство 15</td><td>Человек и мир 32</td><td>Иностранный язык</td>
+            <td class="empty"></td>
+            
+            <td>4</td>
+            <td>Математика 24</td><td>География 13</td><td>Физическая культура и здоровье</td><td>Математика 16</td>
+            <td class="empty"></td>
+            
+            <td>4</td>
+            <td>Белорусский язык 38</td><td>Химия 11</td><td>Иностранный язык</td><td>Всемирная история 14</td>
+            <td class="empty"></td>
+            
+            <td>4</td>
+            <td>Математика 12</td><td>Математика 26</td><td colspan="2">ИБ в контексте ВИ 31</td>
+            <td class="empty"></td>
+
+            <td>4</td>
+            <td>Физика 22</td><td>Русский язык 35</td>
+            <td>Математика 25</td>
+        </tr>
+        <tr>
+            <td>5</td><td class="time-col">11.50 - 12.35</td>
+            <td>Белорусская литература 36</td><td>Русская литература 15</td><td>Искусство 14</td><td>Человек и мир 32</td>
+            <td class="empty"></td>
+            
+            <td>5</td>
+            <td>Информатика</td><td>Физическая культура и здоровье</td><td>Иностранный язык</td><td>География 13</td>
+            <td class="empty"></td>
+            
+            <td>5</td>
+            <td>Физика 22</td><td>Всемирная история 31</td><td>Физическая культура и здоровье</td><td>Химия 11</td>
+            <td class="empty"></td>
+            
+            <td>5</td>
+            <td colspan="2">Инностранный язык</td><td colspan="2">Математика 26</td>
+            <td class="empty"></td>
+
+            <td>5</td>
+            <td>Математика 24</td><td>Математика 25</td>
+            <td>Русская литература 35</td>
+        </tr>
+        <tr>
+            <td>6</td><td class="time-col">12.45 - 13.30</td>
+            <td>Искусство 21</td><td>Математика 1-5</td><td>Белорусская литература 36</td><td>История 13</td>
+            <td class="empty"></td>
+            
+            <td>6</td>
+            <td>Иностранный язык</td><td>Физика 12</td><td>Математика 24</td><td>Физическая культура и здоровье</td>
+            <td class="empty"></td>
+            
+            <td>6</td>
+            <td>Иностранный язык</td><td>Физика 22</td><td>Химия 11</td><td>Искусство 14</td>
+            <td class="empty"></td>
+            
+            <td>6</td>
+            <td colspan="2">Белорусская литература 38</td><td colspan="2">Физическая культура и здоровье</td>
+            <td class="empty"></td>
+
+            <td>6</td>
+            <td colspan="2">Русская литература 35</td>
+            <td>Физическая культура и здоровье</td>
+        </tr>
+        <tr>
+            <td>7</td><td class="time-col">13.50 - 14.35</td>
+            <td></td><td></td><td></td><td></td>
+            <td class="empty"></td>
+            
+            <td>7</td>
+            <td></td><td></td><td></td><td></td>
+            <td class="empty"></td>
+            
+            <td>7</td>
+            <td></td><td></td><td></td><td></td>
+            <td class="empty"></td>
+            
+            <td>7</td>
+            <td colspan="2"></td><td colspan="2"></td>
+            <td class="empty"></td>
+
+            <td>7</td>
+            <td colspan="2">Физическая культура и здоровье</td>
+            <td>15.00-Трудовое обучение</td>
+        </tr>
+
+        <!-- ПЯТНИЦА -->
+        <tr>
+            <td rowspan="7" class="vert">Пятница</td>
+            <td>1</td><td class="time-col">8.00 - 8.45</td>
+            <td>Физическая культура и здоровье</td><td>Русский язык 24</td><td>Белорусский язык 38</td><td>Белорусская литература 11</td>
+            <td class="empty"></td>
+            
+            <td rowspan="7" class="vert">Пятница</td>
+            <td>1</td>
+            <td>Трудовое обучение 16/17</td><td>Математика 26</td><td>Русский язык 35</td><td>Русская литература 15</td>
+            <td class="empty"></td>
+            
+            <td rowspan="7" class="vert">Пятница</td>
+            <td>1</td>
+            <td>Всемирная история 31</td><td>Белорусский язык 36</td><td>Физика 22</td><td>Информатика</td>
+            <td class="empty"></td>
+            
+            <td rowspan="7" class="vert">Пятница</td>
+            <td>1</td>
+            <td>Физическая культура и здоровье</td><td>География 13</td><td colspan="2">География 13</td>
+            <td class="empty"></td>
+
+            <td rowspan="7" class="vert">Пятница</td>
+            <td>1</td>
+            <td colspan="2">Биология 12</td>
+            <td>Биология 14</td>
+        </tr>
+        <tr>
+            <td>2</td><td class="time-col">8.55 - 9.40</td>
+            <td>Белорусский язык 38</td><td>История 14</td><td>Русский язык 24</td><td>Белорусский язык 11</td>
+            <td class="empty"></td>
+            
+            <td>2</td>
+            <td>Трудовое обучение 16/17</td><td>Биология 12</td><td>Русская литература 35</td><td>Русский язык 15</td>
+            <td class="empty"></td>
+            
+            <td>2</td>
+            <td>Информатика</td><td>Физика 22</td><td>Математика 26</td><td>Белорусский язык 36</td>
+            <td class="empty"></td>
+            
+            <td>2</td>
+            <td>География 13</td><td>Физическая культура и здоровье</td><td colspan="2">Физическая культура и здоровье</td>
+            <td class="empty"></td>
+
+            <td>2</td>
+            <td colspan="2">История Беларуси в контексте всемирной истории 31</td>
+            <td>Математика 25</td>
+        </tr>
+        <tr>
+            <td>3</td><td class="time-col">9.55 - 10.40</td>
+            <td>Математика 14</td><td>Физическая культура и здоровье</td><td>Математика 25</td><td>Физическая культура и здоровье</td>
+            <td class="empty"></td>
+            
+            <td>3</td>
+            <td>Русский язык 35</td><td>Иностранный язык</td><td>Биология 13</td><td>Математика 26</td>
+            <td class="empty"></td>
+            
+            <td>3</td>
+            <td>Физика 22</td><td>Математика 24</td><td>Белорусский язык 38</td><td>Физическая культура и здоровье</td>
+            <td class="empty"></td>
+            
+            <td>3</td>
+            <td colspan="2">История Беларуси в контексте всемирной истории 31</td><td colspan="2">Биология 12</td>
+            <td class="empty"></td>
+
+            <td>3</td>
+            <td colspan="2">Химия 11</td>
+            <td>ДиМ подготовка 19/33</td>
+        </tr>
+        <tr>
+            <td>4</td><td class="time-col">10.55 - 11.40</td>
+            <td>Русский язык 15</td><td>Белорусский язык 38</td><td>История 31</td><td>Математика 36</td>
+            <td class="empty"></td>
+            
+            <td>4</td>
+            <td>Русская литература 35</td><td>Физическая культура и здоровье</td><td>Иностранный язык</td><td>Трудовое обучение 16/17</td>
+            <td class="empty"></td>
+            
+            <td>4</td>
+            <td>Математика 24</td><td>Иностранный язык</td><td>Информатика</td><td>Физика 22</td>
+            <td class="empty"></td>
+            
+            <td>4</td>
+            <td>Биология 12</td><td>Химия 13</td><td colspan="2">Математика 26</td>
+            <td class="empty"></td>
+
+            <td>4</td>
+            <td>Математика 25</td><td>Инностранный язык</td>
+            <td>Химия 11</td>
+        </tr>
+        <tr>
+            <td>5</td><td class="time-col">11.50 - 12.35</td>
+            <td>История 31</td><td>Математика 36</td><td>Физическая культура и здоровье</td><td>Основы безопасности жизнедеятельности 12</td>
+            <td class="empty"></td>
+            
+            <td>5</td>
+            <td>Иностранный язык</td><td>Русский язык 15</td><td>Математика 24</td><td>Трудовое обучение 16/17</td>
+            <td class="empty"></td>
+            
+            <td>5</td>
+            <td>Иностранный язык</td><td>Физическая культура и здоровье</td><td>Физическая культура и здоровье</td><td>Математика 35</td>
+            <td class="empty"></td>
+            
+            <td>5</td>
+            <td>Математика 25</td><td>Математика 26</td><td colspan="2">Химия 11</td>
+            <td class="empty"></td>
+
+            <td>5</td>
+            <td colspan="2">ДиМ подготовка 19/33</td>
+            <td>История Беларуси в контексте всемирной истории 14</td>
+        </tr>
+        <tr>
+            <td>6</td><td class="time-col">12.45 - 13.30</td>
+            <td></td><td>Основы безопасности жизнедеятельности 13</td><td></td><td></td>
+            <td class="empty"></td>
+            
+            <td>6</td>
+            <td>Математика 26</td><td>Русская литература 15</td><td>Физическая культура и здоровье</td><td>Иностранный язык</td>
+            <td class="empty"></td>
+            
+            <td>6</td>
+            <td>Физическая культура и здоровье</td><td>Информатика</td><td>Всемирная история 14</td><td>Иностранный язык</td>
+            <td class="empty"></td>
+            
+            <td>6</td>
+            <td>Химия 11</td><td>Биология 12</td><td colspan="2">Дим подготовка 33/16</td>
+            <td class="empty"></td>
+
+            <td>6</td>
+            <td>Физика 22</td><td>Математика 25</td>
+            <td></td>
+        </tr>
+        <tr>
+            <td>7</td><td class="time-col">13.50 - 14.35</td>
+            <td></td><td></td><td></td><td></td>
+            <td class="empty"></td>
+            
+            <td>7</td>
+            <td></td><td></td><td></td><td></td>
+            <td class="empty"></td>
+            
+            <td>7</td>
+            <td></td><td></td><td></td><td></td>
+            <td class="empty"></td>
+            
+            <td>7</td>
+            <td colspan="2">Дим подготовка 33/</td><td colspan="2"></td>
+            <td class="empty"></td>
+
+            <td>7</td>
+            <td colspan="2"></td>
+            <td></td>
+        </tr>
+        
+        <!-- НИЖНЯЯ СТРОКА (СУББОТА) -->
+        <tr>
+            <td colspan="7" style="border: none;"></td>
+            <td class="empty"></td>
+            <td colspan="6" style="border: none;"></td>
+            <td class="empty"></td>
+            <td colspan="6" style="border: none;"></td>
+            <td class="empty"></td>
+            <td colspan="6" class="bottom-row" style="text-align: right; padding-right: 15px;">Суббота –10.00</td>
+            <td class="empty"></td>
+            <td colspan="3" class="bottom-row" style="text-align: right; padding-right: 15px;">Суббота –8.00</td>
+            <td colspan="2" class="bottom-row" style="text-align: left; padding-left: 15px;">Трудовое обучение</td>
+        </tr>
+    </tbody>
+</table>
+
+<div class="footer">
+    СОГЛАСОВАНО<br>
+    Постановление<br>
+    профсоюзного<br>
+    комитета<br>
+    31.08.2026 № 4/81
+</div>
+
+</body>
+</html>
